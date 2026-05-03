@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Bem-vindo à página de Jair Gustavo de Mello Torres</title>
+
+</head>
+<body>
+    <header>
+        <h1>Jair Gustavo de Mello Torres</h1>
+        <nav class="menu">
+            <ul>
+                <li><a href="index.html">Principal</a></li>
+                <li><a href="sobre.html">Sobre mim</a></li>
+                <li><a href="formacao.html">Formação</a></li>
+                <li><a href="portfolio.html">Portfólio</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <form id="contactForm">
+        <div>
+            <label for="nome">Nome:</label>
+            <input type="text" name="nome" id="nome" placeholder="Seu nome completo" required>
+        </div>
+    
+        <div>
+            <label for="email">E-mail:</label>
+            <input type="email" name="email" id="email" placeholder="usuario@dominio.com" required>
+        </div>
+    
+        <div>
+            <label for="msg">Digite sua mensagem:</label>
+            <textarea name="msg" id="msg" rows="5" placeholder="Digite sua mensagem" required></textarea>
+        </div>
+    
+        <div>
+            <button type="submit">Enviar</button>
+        </div>
+    </form>
+
+    <footer>
+        <p>Copyright © 2026 Jair Gustavo de Mello Torres</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            // 1. Evita o envio padrão do formulário
+            event.preventDefault();
+    
+            // 2. Captura os valores
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const msg = document.getElementById('msg').value.trim();
+    
+            // 3. Validação de campos vazios
+            if (nome === '' || email === '' || msg === '') {
+                alert('Por favor, preencha todos os campos.');
+                return;
+            }
+    
+            // 4. Validação de formato de e-mail
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Por favor, insira um e-mail válido (exemplo: usuario@dominio.com).');
+                return;
+            }
+    
+            // 5. Sucesso: Mensagem e limpeza
+            alert('Mensagem enviada com sucesso!');
+            this.reset(); // Limpa o formulário
+        });
+    </script>
+</body>
+</html>
